@@ -1,0 +1,2 @@
+tick,roll,pitch,speed,vy,rate,grounded,accel,balance,excess,ttc,risk,predicted,body_slip,rear_slip,front_slip,rear_growth,front_growth,rear_spin,front_spin,x,z,vx,vz,axisx,axisz,rearvx,rearvz,action,fork,rear,vertical_acceleration,phase,gain,loaded_ticks,proposed
+34407,-1.6581,-6.206,60.631,-11.602,-13.022,false,NaN,NaN,0.00,0.000,0.00000,0.0000,2.608,3.609,42.127,0.000,0.000,-1.911,-51.982,524.2009,1228.7717,59.1974,13.1088,-0.95984,-0.25888,58.6296,11.9119,0,0.006930,0.013437,NaN,uncertain,0.000000,0,0.00000

@@ -1,0 +1,23 @@
+MX Suite for Windows x64 | Offline practice | Grip and power through +100%
+
+Release SHA-256  3F0EA4F7C5BC517AC23812C3076CCD5B5327766C6B45865A868C887F9EC0E92D
+
+One mx-suite.exe includes MX Tuner, Lean assist and Grip and power. The internal worker runs from the same file with redirected input and output. Release uses panic unwind. The default Cargo build excludes the boost controller and write path. Active helper settings start off. The standalone MX Practice folder is independent.
+
+Checks performed
+cargo fmt --check
+cargo test                                      139 passed, 0 failed
+cargo test --features active                    146 passed, 0 failed
+cargo build --release --features active --bin mx-suite
+
+The controller regression tests are unchanged. The original tests/controller.rs SHA-256 is C8CDD390570BE524BA9C9530130278592FEABFF728D6D3698FAAEAA755421E35.
+The test environment used copies of the historical Imported 1-4 rides, the first two FC450 rides and three starter setups, with game setup fixtures 125, 250 and 450. A previously documented full-history fixture issue remains outside this update. With newer rides the unrelated Hybrid builder test expects decreasing spring values across bikes even though the latest FC450 source has 85 and the 250SXF has 100. No builder behavior or saved history was changed.
+
+Coverage
+- Simulated motion, non-FC450 read-only qualification, invalid and mismatched signals, process, model and bike scope, per-race timeout and fresh state.
+- Recording exclusion, concurrent helper leases, independent stop, waiting changes, restart and online refusal, simulated channel disconnect, non-stacking and restoration failure.
+- Values from 0 to 100, invalid saved levels, both +100% on simulated restart, refusal above 100, original table recovery including simulated partial updates.
+- Release worker with inert protocol commands, closed input, and invalid requests. These commands do not apply boosts. Restoration of changed data was simulated in Rust tests.
+- MX_CAPTURE using isolated fixtures. Home, both helper states, status lines and recovery warning checked at 420 x 560. Screens use example data.
+
+No live game test. Verify in solo offline practice before relying on the new build. Check qualification on each additional bike, assist feel, Grip and power changes, stop and restore, restart and track switching, simultaneous helpers, and closing the app under load. Stop both before joining online play. Restart MX Simulator if restoration cannot be verified.
